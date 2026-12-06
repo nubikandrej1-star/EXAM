@@ -1,0 +1,22 @@
+@WarehouseApi_HostAddress = https://localhost:56581
+
+
+GET {{WarehouseApi_HostAddress}}/api/Products
+Accept: application/json
+
+
+GET {{WarehouseApi_HostAddress}}/api/Products/1
+Accept: application/json
+
+
+POST {{WarehouseApi_HostAddress}}/api/Products
+Content-Type: application/json
+
+{
+    "name": "Test Product",
+    "sku": "TEST-001",
+    "description": "Test description",
+    "price": 1500,
+    "stock": 10,
+    "category": "Electronics"
+}

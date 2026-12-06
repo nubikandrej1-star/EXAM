@@ -1,0 +1,7 @@
+import { ArrowLeft, CalendarDays, Hash, Package, Tag } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import type { Product } from '../../types/product';
+import { formatCurrency, formatDate } from '../../utils/formatters';
+export default function ProductDetails({ product }: { product: Product }) {
+ return <div className="details-wrap"><Link to="/products" className="back-link"><ArrowLeft size={16}/> До пошуку товарів</Link><section className="details-card"><div className="details-hero"><div className="details-product-icon"><Package size={34}/></div><div><div className="product-category">{product.category}</div><h2>{product.name}</h2><p className="sku">Артикул: {product.sku}</p></div><span className={`stock-badge ${product.stockQuantity<=10?'low':''}`}>{product.isActive?'Активний':'Неактивний'}</span></div><div className="details-price"><small>Вартість одиниці</small><strong>{formatCurrency(product.price)}</strong></div><div className="details-grid"><div><Hash/><small>Ідентифікатор</small><b>#{product.id}</b></div><div><Package/><small>Кількість на складі</small><b>{product.stockQuantity} од.</b></div><div><Tag/><small>Категорія</small><b>{product.category}</b></div><div><CalendarDays/><small>Створено</small><b>{formatDate(product.createdAt)}</b></div></div><div className="description-block"><h3>Опис товару</h3><p>{product.description || 'Опис не вказано.'}</p></div>{product.updatedAt&&<p className="updated-note">Оновлено: {formatDate(product.updatedAt)}</p>}</section></div>;
+}
