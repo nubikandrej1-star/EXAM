@@ -1,3 +1,3 @@
 ﻿/*
-Я вирішив використати Visual Srudio Comunity 2026 щоб здати проект на GitHub.
+Я вирішив використати Visual Studio Comunity 2022 щоб здати проект на GitHub.
  */
